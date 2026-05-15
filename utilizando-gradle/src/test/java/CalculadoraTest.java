@@ -16,7 +16,7 @@ public class CalculadoraTest {
     @Test
     public void testeIsPar() {
         Calculadora calc = new Calculadora();
-        boolean resultado = calc.isPar(4);
+        boolean resultado = calc.isPar(4 );
         Assertions.assertThat(resultado).isTrue();
     }
 }
