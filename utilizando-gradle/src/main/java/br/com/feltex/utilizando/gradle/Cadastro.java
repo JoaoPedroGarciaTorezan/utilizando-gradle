@@ -1,6 +1,5 @@
 package br.com.feltex.utilizando.gradle;
 
-
 public class Cadastro {
 
     private String nome;
@@ -8,9 +7,21 @@ public class Cadastro {
     private String CPF;
 
     public Cadastro(String nome, int idade, String CPF) {
-        this.nome = nome;
+        // Lança exceção se o CPF for nulo ou vazio (usado pelo assertThrows)
+        if (CPF == null || CPF.isBlank()) {
+            throw new IllegalArgumentException("CPF não pode ser vazio ou nulo.");
+        }
+        // Lança exceção se a idade for negativa (usado pelo assertThrows)
+        if (idade < 0) {
+            throw new IllegalArgumentException("Idade não pode ser negativa.");
+        }
+        this.nome  = nome;
         this.idade = idade;
-        this.CPF = CPF;
+        this.CPF   = CPF;
+    }
+
+    public String getNome() {
+        return nome;
     }
 
     public int getIdade() {
@@ -21,27 +32,27 @@ public class Cadastro {
         return CPF;
     }
 
+    // Retorna 1 se maior ou igual a 18, 0 se menor
     public int validacaoIdade(int idade) {
         if (idade < 18) {
             return 0;
-        } else return 1;
+        } else {
+            return 1;
+        }
     }
 
+    // Retorna 14 se o CPF tiver tamanho correto, senão retorna o tamanho real
     public int verificaNumerosCPF(String CPF) {
-        // Implementar lógica de verificação de CPF
         int quantidadeCaracteres = CPF.length();
         if (quantidadeCaracteres == 14) {
             return 14;
-        } else return quantidadeCaracteres;
+        } else {
+            return quantidadeCaracteres;
+        }
     }
 
-    public boolean verificaCPFeIgual(String CPF) {
-        // Implementar lógica de verificação de CPF
-        if (CPF.equals("677.123.456-78")) {
-            return true;
-        } else return false;
+    // Retorna true se o CPF passado for igual ao CPF deste cadastro
+    public boolean verificaCPFIgual(String outroCPF) {
+        return this.CPF.equals(outroCPF);
     }
-
-
-
-}   
+}
